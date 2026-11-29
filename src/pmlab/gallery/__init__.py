@@ -26,6 +26,7 @@ DAYS: dict[int, str] = {
     7: "Risk-adjusted performance with a stochastic discount factor",
     8: "Allocating to illiquid assets",
     9: "Hedge funds and liquid alternatives",
+    10: "The endowment digital twin",
 }
 
 
@@ -53,6 +54,7 @@ def items() -> tuple[Item, ...]:
     from . import nowcast as nc
     from . import sdfpme as gp
     from . import smoothed as sm
+    from . import twin as tw
     from . import venture as vc
 
     return (
@@ -528,6 +530,76 @@ def items() -> tuple[Item, ...]:
             "alts",
         ),
         Item("hf-fees.png", "2 and 20", "Share of gross return taken by fees, with and without a high-water mark.", hf.fees, 9),
+        Item(
+            "tw-twin.png",
+            "Thirty years of an endowment",
+            "Real wealth and real spending of the model endowment, median and bands.",
+            tw.twin,
+            10,
+        ),
+        Item(
+            "tw-rules.png",
+            "Four spending rules",
+            "Real spending in one history, and each rule's spending volatility against the wealth it leaves.",
+            tw.rules,
+            10,
+        ),
+        Item(
+            "tw-rate.png",
+            "How much can be spent",
+            "Real wealth after 30 years and the probability of ending poorer, against the spending rate.",
+            tw.rate,
+            10,
+        ),
+        Item(
+            "tw-pe-target.png",
+            "How much private equity",
+            "Real wealth, forced secondary sales and spending volatility against the private equity target.",
+            tw.pe_target,
+            10,
+        ),
+        Item(
+            "tw-crash.png",
+            "A crash, through the spending rule",
+            "Median real spending after a 33% market fall under three rules.",
+            tw.crash,
+            10,
+        ),
+        Item(
+            "tw-inflation.png",
+            "A decade of 1970s inflation",
+            "Real wealth and spending when inflation is held at 10% for six years.",
+            tw.inflation,
+            10,
+        ),
+        Item(
+            "tw-liquidity.png",
+            "Liquidity coverage",
+            "Liquid assets over unfunded commitments plus a year's spending, at 25% and 45% targets.",
+            tw.liquidity,
+            10,
+        ),
+        Item(
+            "tw-sources.png",
+            "Where the money went",
+            "Change in real wealth by source over 30 years; the parts add up exactly.",
+            tw.sources,
+            10,
+        ),
+        Item(
+            "tw-allocation.png",
+            "The allocation over time",
+            "Reported private equity share under pacing, and reported against true shares around a crash.",
+            tw.allocation,
+            10,
+        ),
+        Item(
+            "tw-convergence.png",
+            "How many scenarios",
+            "Spread of the median real wealth across seeds against the number of scenarios.",
+            tw.convergence,
+            10,
+        ),
     )
 
 

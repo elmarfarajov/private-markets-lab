@@ -643,6 +643,71 @@ def run_validation(fast: bool = False) -> pd.DataFrame:
         gap = float(np.max(np.abs(c.weights.to_numpy() - w)))
         return "a target that is a fixed mix of the factors", "240 months, no noise", f"{gap:.1e}", gap < 1e-10
 
+    # ------------------------------------------------------------------ the endowment twin
+    from . import twin as tw
+
+    calm = tw.Economy(vol=0.0, bond_vol=0.0, hedge_vol=0.0, inflation_vol=0.0)
+
+    def _quarter_growth(e: tw.Economy, p: tw.Policy) -> float:
+        dt = 0.25
+        eq = np.exp(e.mu * dt)
+        hedge = np.exp((e.cash + e.hedge_alpha) * dt) * (1 + e.hedge_beta * (eq - np.exp(e.cash * dt)))
+        return float(p.equity * eq + p.bonds * np.exp(e.bond_mu * dt) + p.hedge * hedge)
+
+    def tw_closed_form() -> tuple[str, str, str, bool]:
+        p = tw.Policy(pe_target=0.0, rule="percent", rate=0.05)
+        t = tw.simulate(p, calm, years=30, scenarios=2, seed=1)
+        g = _quarter_growth(calm, p)
+        annual = g**4 - p.rate / 4 * (g**3 + g**2 + g + 1)
+        want = annual**30 / np.exp(calm.inflation * 30)
+        gap = float(np.max(np.abs(t.real_wealth[:, -1] - want)))
+        return (
+            "W(y+1) = W(y) [G^4 - s/4 (G^3 + G^2 + G + 1)], deflated",
+            "no risk, no private equity, 5% of wealth",
+            f"{gap:.1e}",
+            gap < 1e-12,
+        )
+
+    def tw_yale_steady_state() -> tuple[str, str, str, bool]:
+        p = tw.Policy(pe_target=0.0, rule="yale", rate=0.05, weight=0.8)
+        t = tw.simulate(p, calm, years=150, scenarios=2, seed=1)
+        g = _quarter_growth(calm, p)
+        x = p.rate
+        for _ in range(500):  # x = S / W solves x = (1 - w) s / (1 - w e^pi / Gamma), Gamma = G^4 - x/4 (G^3 + ... + 1)
+            gamma = g**4 - x / 4 * (g**3 + g**2 + g + 1)
+            x = (1 - p.weight) * p.rate / (1 - p.weight * np.exp(calm.inflation) / gamma)
+        w = t.wealth[:, 4 * 149 - 1]
+        got = float(t.spending[0, 149] / w[0])
+        return f"fixed point S/W = {x:.6f}", "Yale rule, 80% weight, 5%, year 150", f"{abs(got - x):.1e}", abs(got - x) < 1e-9
+
+    def tw_sources_add_up() -> tuple[str, str, str, bool]:
+        p = tw.Policy(pe_target=0.5, rule="real")
+        t = tw.simulate(p, years=30, scenarios=300 if fast else 1000, seed=5, shock=tw.Shock(crash=(40, -0.4)))
+        s = tw.sources(t)
+        gap = float(np.max(np.abs(sum(v for k, v in s.items() if k != "total") - s["total"])))
+        sales = float(np.mean(t.sold.sum(axis=1) > 0))
+        return (
+            "liquid + PE + spending + secondary + inflation = change in real wealth",
+            f"50% target, crash; forced sales in {sales:.0%} of histories",
+            f"{gap:.1e}",
+            gap < 1e-10 and sales > 0,
+        )
+
+    def tw_reproducible() -> tuple[str, str, str, bool]:
+        a = tw.manifest(scenarios=200, seed=3)
+        same = tw.manifest(scenarios=200, seed=3)["digest"] == a["digest"]
+        ok, _ = tw.check(a)
+        other = tw.manifest(scenarios=200, seed=4)["digest"] != a["digest"]
+        forged = dict(a, metrics=dict(a["metrics"], real_wealth_median=a["metrics"]["real_wealth_median"] + 1e-6))
+        caught = not tw.check(forged)[0]
+        good = same and ok and other and caught
+        return (
+            "same inputs, same SHA-256; another seed or an edited result fails",
+            "200 scenarios",
+            "all four hold" if good else "failed",
+            good,
+        )
+
     add("IRR", "XIRR, published example", xirr_microsoft)
     add("IRR", "MIRR, published examples", mirr_microsoft)
     add("IRR", "Two IRRs: the pump problem", lorie_savage)
@@ -694,6 +759,10 @@ def run_validation(fast: bool = False) -> pd.DataFrame:
     add("Hedge funds", "Lookback straddle against Monte Carlo", hf_lookback_mc)
     add("Hedge funds", "2 and 20 with a high-water mark, closed form", hf_fee_closed_form)
     add("Hedge funds", "Clone recovers fixed weights", hf_clone_recovery)
+    add("Twin", "Riskless endowment against the closed form", tw_closed_form)
+    add("Twin", "Yale rule reaches its steady state", tw_yale_steady_state)
+    add("Twin", "Real wealth accounting adds up", tw_sources_add_up)
+    add("Twin", "Reports reproduce and detect edits", tw_reproducible)
     return pd.DataFrame([c.__dict__ for c in checks])
 
 

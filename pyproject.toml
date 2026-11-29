@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pmlab"
-version = "0.9.0"
+version = "1.0.0"
 description = "Private markets and alternative investments: fund cash flows, fees, models, risk and allocation, each measure held to an independent reference."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,6 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Elmar Farajov" }]
 keywords = ["private equity", "private markets", "PME", "IRR", "alternative investments", "endowment"]
 classifiers = [
+    "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -63,6 +64,10 @@ ignore = ["E731"]
 "src/pmlab/gallery/sdfpme.py" = ["E501"]
 "src/pmlab/gallery/allocation.py" = ["E501"]
 "src/pmlab/gallery/hedgefunds.py" = ["E501"]
+"src/pmlab/gallery/twin.py" = ["E501"]
+"src/pmlab/twin.py" = ["E501"]
+"src/pmlab/dashboard.py" = ["E501"]
+"tests/test_twin.py" = ["E501"]
 "src/pmlab/allocation.py" = ["E501"]
 "src/pmlab/hedgefunds.py" = ["E501"]
 "src/pmlab/smoothing.py" = ["E501"]
@@ -80,7 +85,7 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 # chart code: matplotlib and numpy stubs are looser than the code
-module = ["pmlab.gallery.venture", "pmlab.gallery.nowcast", "pmlab.gallery.smoothed", "pmlab.gallery.sdfpme", "pmlab.gallery.allocation", "pmlab.gallery.hedgefunds"]
+module = ["pmlab.gallery.venture", "pmlab.gallery.nowcast", "pmlab.gallery.smoothed", "pmlab.gallery.sdfpme", "pmlab.gallery.allocation", "pmlab.gallery.hedgefunds", "pmlab.gallery.twin"]
 disable_error_code = ["call-overload", "arg-type", "assignment", "misc", "operator", "index"]
 
 [tool.coverage.run]
