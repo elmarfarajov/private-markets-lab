@@ -9,7 +9,7 @@ __pycache__/
 htmlcov/
 dist/
 build/
-reports/
+/reports/
 data/
 *.prof
 prof.out

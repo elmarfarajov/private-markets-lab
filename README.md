@@ -3,7 +3,7 @@
 [![CI](https://github.com/elmarfarajov/private-markets-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/elmarfarajov/private-markets-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-[![Release](https://img.shields.io/badge/release-v0.8.0-e0632b)](https://github.com/elmarfarajov/private-markets-lab/releases)
+[![Release](https://img.shields.io/badge/release-v1.0.0-e0632b)](https://github.com/elmarfarajov/private-markets-lab/releases)
 ![mypy](https://img.shields.io/badge/mypy-strict-1b9e77)
 
 **Private equity, private credit, real assets and hedge funds, measured: the cash-flow mathematics,
@@ -32,10 +32,10 @@ the financial engineering of the asset class over ten days, one part a day.
 | 7 | Risk-adjusted performance with stochastic discount factors: Korteweg-Nagel GPME, cash-flow betas | ✅ v0.7.0 |
 | 8 | Optimal allocation with illiquid assets: commitment pacing, liquidity constraints, dynamic programming | ✅ v0.8.0 |
 | 9 | Hedge funds and liquid alternatives: factor replication, trend following, tail risk | ✅ v0.9.0 |
-| 10 | The endowment digital twin: a 30-year simulator, dashboard and reproducible reports |  |
+| 10 | The endowment digital twin: a 30-year simulator, dashboard and reproducible reports | ✅ v1.0.0 |
 
 The plan and each day's results are in the [roadmap](docs/ROADMAP.md), the charts in the
-[gallery](docs/GALLERY.md), the checks in [VALIDATION.md](docs/VALIDATION.md), and the decisions
+[gallery](docs/GALLERY.md), every engine on one page in the [dashboard](docs/DASHBOARD.md), the checks in [VALIDATION.md](docs/VALIDATION.md), and the decisions
 in the [architecture decision records](docs/adr/README.md). The deal-level LBO model - debt
 schedule, value bridge, exit waterfall - is a separate project,
 [lbo-returns-engine](https://github.com/elmarfarajov/lbo-returns-engine).
@@ -206,6 +206,25 @@ The full account is in [allocating to illiquid assets](docs/notes/illiquid-alloc
 
 The full account is in [hedge funds and liquid alternatives](docs/notes/hedge-funds.md).
 
+**Day 10: the endowment digital twin.**
+
+- **5% is too much for these returns:** at a 5% Yale rule the model endowment ends 30 years with
+  51% of its real wealth in the median, and 78% of histories end poorer. About 3.2% keeps the
+  median whole.
+- **Smoothing steadies the budget, not the endowment:** spending volatility falls from 10.8%
+  (percent of wealth) to 3.2% (Yale), but median real wealth falls from 0.60 to 0.51. After a 33%
+  crash the Yale rule cuts 5% at first and 32% by year 30.
+- **Inflation hurts most:** six years of 10% inflation cost 59% of median real wealth; a fixed real
+  budget runs the fund dry.
+- **Reproducible:** every report records its inputs, versions and a SHA-256 digest, and
+  `pmlab twin --check` re-runs and verifies it (CI does, on Linux, for a report written on
+  Windows).
+
+![Spending rules](docs/images/tw-rules.png)
+
+The full account is in [the endowment digital twin](docs/notes/endowment-twin.md); the base report
+is in [docs/reports/base](docs/reports/base/report.md).
+
 ## Validation
 
 `pmlab validate` holds every measure to a published value, an independent method, or an identity
@@ -237,6 +256,9 @@ pmlab validate                 # every check
 pmlab market fetch             # index and ETF histories (stored locally, never committed)
 pmlab irr flows.csv --nav 120 --index sp500   # every IRR, the multiples and the PMEs of your own flows
 pmlab gallery                  # every chart
+pmlab twin --out reports/mine  # simulate the endowment; writes report.md and manifest.json
+pmlab twin --check reports/mine/manifest.json   # re-run and verify a report
+pmlab dashboard                # one page over every engine
 pytest
 ```
 

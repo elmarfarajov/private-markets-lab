@@ -1,0 +1,81 @@
+{
+  "digest": "2ada40800c399e5805e69f2651bef9fdb85745ca49e40eb0080511088d542b5f",
+  "environment": {
+    "numpy": "2.5.4",
+    "pmlab": "1.0.0",
+    "python": "3.12.10"
+  },
+  "inputs": {
+    "economy": {
+      "bond_mu": 0.035,
+      "bond_vol": 0.06,
+      "cash": 0.025,
+      "hedge_alpha": 0.0,
+      "hedge_beta": 0.3,
+      "hedge_vol": 0.06,
+      "inflation": 0.025,
+      "inflation_vol": 0.015,
+      "mu": 0.07,
+      "pe": {
+        "beta": 1.2,
+        "call_noise": 0.5,
+        "dist_noise": 0.5,
+        "idio_vol": 0.1,
+        "market_vol": 0.16,
+        "mu": 0.1,
+        "smoothing": 0.4,
+        "steps_per_year": 4,
+        "ta": {
+          "bow": 2.5,
+          "commitment": 100.0,
+          "growth": 0.13,
+          "life": 12,
+          "rc": [
+            0.25,
+            0.333,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "yield_": 0.0
+        }
+      },
+      "persistence": 0.9,
+      "vol": 0.16
+    },
+    "policy": {
+      "bonds": 0.25,
+      "equity": 0.55,
+      "floor": 0.05,
+      "gain": 0.25,
+      "hedge": 0.2,
+      "name": "base",
+      "pacing": 0.15,
+      "pe_target": 0.25,
+      "rate": 0.05,
+      "rule": "yale",
+      "weight": 0.8
+    },
+    "scenarios": 2000,
+    "seed": 0,
+    "shock": {
+      "crash": null,
+      "inflation": null
+    },
+    "years": 30
+  },
+  "metrics": {
+    "mean_spending": 0.04492401965,
+    "p_below_start": 0.7715,
+    "p_cut_10": 0.1365,
+    "p_forced_sale": 0.0,
+    "p_halved": 0.5915,
+    "pe_share": 0.2370946057,
+    "real_wealth_median": 0.5337061998,
+    "real_wealth_p10": 0.1649978982,
+    "sale_cost": 0.0,
+    "spending_growth": -0.01696665399,
+    "spending_vol": 0.03246976412,
+    "worst_cut": -0.07171026343
+  }
+}

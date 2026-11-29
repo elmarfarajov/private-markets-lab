@@ -4,6 +4,9 @@ pmlab irr flows.csv                     every IRR, the multiples and (with --ind
 pmlab market fetch                      store the index histories the PMEs are measured against
 pmlab validate --out docs/VALIDATION.md the validation suite
 pmlab gallery                           every chart in the documentation
+pmlab twin --out docs/reports/base      the endowment twin, with a report that can be re-run and verified
+pmlab twin --check manifest.json        re-run a report and verify its digest
+pmlab dashboard                         one page over every engine: checks, charts, notes, the twin
 """
 
 from __future__ import annotations
@@ -117,6 +120,41 @@ def cmd_fees(args: argparse.Namespace) -> None:
     )
 
 
+def cmd_twin(args: argparse.Namespace) -> None:
+    import json
+
+    from . import twin
+
+    if args.check:
+        record = json.loads(Path(args.check).read_text(encoding="utf-8"))
+        ok, diff = twin.check(record)
+        for k, (old, new) in diff.items():
+            print(f"  {k}: recorded {old}, now {new}")
+        print(f"{'reproduced' if ok else 'NOT reproduced'}: digest {record['digest'][:16]}...")
+        if not ok:
+            sys.exit(1)
+        return
+    policy = twin.Policy()
+    if args.config:
+        policy = twin.Policy(**json.loads(Path(args.config).read_text(encoding="utf-8")))
+    record = twin.manifest(policy, years=args.years, scenarios=args.scenarios, seed=args.seed)
+    report = twin.to_markdown(record)
+    print(report)
+    if args.out:
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "manifest.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        (out / "report.md").write_text(report, encoding="utf-8")
+        print(f"written to {out}")
+
+
+def cmd_dashboard(args: argparse.Namespace) -> None:
+    from .dashboard import build
+
+    Path(args.out).write_text(build(), encoding="utf-8")
+    print(f"dashboard written to {args.out}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="pmlab", description="Private markets and alternative investments, measured.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -156,6 +194,19 @@ def build_parser() -> argparse.ArgumentParser:
     charts.add_argument("--out", default="docs/images")
     charts.add_argument("--only", default=None, help="one chart's file name, or a day's number")
     charts.set_defaults(func=cmd_gallery)
+
+    tw = sub.add_parser("twin", help="simulate the endowment and write a reproducible report")
+    tw.add_argument("--config", default=None, help="JSON file of policy fields (see pmlab.twin.Policy)")
+    tw.add_argument("--years", type=int, default=30)
+    tw.add_argument("--scenarios", type=int, default=2000)
+    tw.add_argument("--seed", type=int, default=0)
+    tw.add_argument("--out", default=None, help="directory for report.md and manifest.json")
+    tw.add_argument("--check", default=None, help="a manifest.json to re-run and verify")
+    tw.set_defaults(func=cmd_twin)
+
+    dash = sub.add_parser("dashboard", help="one page over every engine")
+    dash.add_argument("--out", default="docs/DASHBOARD.md")
+    dash.set_defaults(func=cmd_dashboard)
     return parser
 
 

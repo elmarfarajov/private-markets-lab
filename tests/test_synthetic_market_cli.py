@@ -58,7 +58,7 @@ def test_market_files_round_trip(tmp_path):
 
 
 def test_the_gallery_lists_each_chart_once_and_draws_the_offline_ones(monkeypatch):
-    from pmlab.gallery import allocation, fees, fundmodels, hedgefunds, nowcast, sdfpme, smoothed, venture
+    from pmlab.gallery import allocation, fees, fundmodels, hedgefunds, nowcast, sdfpme, smoothed, twin, venture
 
     monkeypatch.setattr(fees, "SIMS", 600)  # the charts' Monte Carlo, at a size a test can afford
     monkeypatch.setattr(fundmodels, "SIMS", 400)
@@ -70,8 +70,9 @@ def test_the_gallery_lists_each_chart_once_and_draws_the_offline_ones(monkeypatc
     monkeypatch.setattr(allocation, "SCEN", 40)
     monkeypatch.setattr(hedgefunds, "PATHS", 4000)
     monkeypatch.setattr(hedgefunds, "FEE_PATHS", 100)
+    monkeypatch.setattr(twin, "SCEN", 60)
     caches = [fees._value, fees._vega, fees._revenue, fees._alpha_curves]
-    for mod in (fundmodels, venture, nowcast, smoothed, sdfpme, allocation, hedgefunds):
+    for mod in (fundmodels, venture, nowcast, smoothed, sdfpme, allocation, hedgefunds, twin):
         caches += [getattr(mod, n) for n in dir(mod) if hasattr(getattr(mod, n), "cache_clear")]
     for cached in caches:
         cached.cache_clear()

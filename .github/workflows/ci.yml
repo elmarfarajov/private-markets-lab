@@ -42,6 +42,8 @@ jobs:
         run: pytest -q --cov=pmlab --cov-report=term-missing
       - name: Validation suite
         run: pmlab validate --fast
+      - name: The committed twin report reproduces on this platform
+        run: pmlab twin --check docs/reports/base/manifest.json
 
   package:
     # the wheel on its own, without the development extras
@@ -62,4 +64,5 @@ jobs:
           cd /tmp
           printf 'date,amount\n2020-01-01,-1600\n2021-01-01,10000\n2022-01-01,-10000\n' > pump.csv
           /tmp/wheel/bin/pmlab irr pump.csv
+          /tmp/wheel/bin/pmlab twin --scenarios 50 --years 10
           /tmp/wheel/bin/python -c "import pathlib, pmlab; assert (pathlib.Path(pmlab.__file__).parent / 'py.typed').exists()"

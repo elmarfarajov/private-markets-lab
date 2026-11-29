@@ -22,3 +22,4 @@
 | [0018](0018-a-fixed-sdf-and-a-constant-bond-rate.md) | A fixed SDF and a constant bond rate for GPME | Accepted |
 | [0019](0019-a-programme-simulation-and-a-separate-dp.md) | A programme simulation for liquidity and a separate DP for the allocation | Accepted |
 | [0020](0020-public-proxies-for-licensed-hedge-fund-data.md) | Public proxies for licensed hedge-fund data, and option factors without option prices | Accepted |
+| [0021](0021-the-twin-reuses-the-engines-and-reports-carry-a-digest.md) | The twin reuses the engines, and its reports carry their inputs and a digest | Accepted |

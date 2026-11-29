@@ -16,7 +16,7 @@ examples, independent methods, identities that must hold, and funds whose truth 
 | 7 | Risk-adjusted performance with stochastic discount factors: Korteweg-Nagel GPME, cash-flow betas | #7 | v0.7.0 | ✅ Done |
 | 8 | Optimal allocation with illiquid assets: commitment pacing, liquidity constraints, dynamic programming | #8 | v0.8.0 | ✅ Done |
 | 9 | Hedge funds and liquid alternatives: factor replication, trend following, tail risk | #9 | v0.9.0 | ✅ Done |
-| 10 | The endowment digital twin: a 30-year simulator, dashboard and reproducible reports | #10 | v1.0.0 |  |
+| 10 | The endowment digital twin: a 30-year simulator, dashboard and reproducible reports | #10 | v1.0.0 | ✅ Done |
 
 The plan was revised on Day 2 to make room for option-based valuation (carry, venture preferred stock),
 NAV nowcasting and stochastic discount factors; the issues were retitled to match.
@@ -146,3 +146,18 @@ is not repeated here; it is [lbo-returns-engine](https://github.com/elmarfarajov
   factors explain little of it; clones fail on non-linear strategies; put-writing alpha is an
   option premium; fees take over half of a Sharpe-0.5 fund's gross return.
 - **Ten charts, four validation checks, ADR 0020.**
+
+## Day 10 - the endowment digital twin ✅
+
+**Issue #10, release v1.0.0.**
+
+- **`pmlab.twin`.** A 30-year quarterly endowment: liquid assets, a paced private equity programme
+  built from the Day 3 fund model, a hedge-fund sleeve, inflation, four spending rules, a liquidity
+  floor with forced secondary sales, and stresses. Every measure is real.
+- **Reproducible reports.** Each manifest holds every input, the library versions and a SHA-256
+  digest; `pmlab twin --check` re-runs and verifies it, in CI too.
+- **Dashboard.** `pmlab dashboard` writes one page over every engine.
+- **Findings.** A 5% rate loses half the model endowment's real value in the median over 30 years,
+  and about 3.2% keeps it. Smoothing rules steady the budget at the cost of later generations.
+  Inflation is the stress that hurts most. Private equity adds what its assumed premium adds.
+
