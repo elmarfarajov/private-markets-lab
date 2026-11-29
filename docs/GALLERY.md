@@ -436,3 +436,45 @@ Every chart is rebuilt from source with `pmlab gallery`.
 
 ![2 and 20](images/hf-fees.png)
 
+## Day 10: The endowment digital twin
+
+**Thirty years of an endowment** - Real wealth and real spending of the model endowment, median and bands.
+
+![Thirty years of an endowment](images/tw-twin.png)
+
+**Four spending rules** - Real spending in one history, and each rule's spending volatility against the wealth it leaves.
+
+![Four spending rules](images/tw-rules.png)
+
+**How much can be spent** - Real wealth after 30 years and the probability of ending poorer, against the spending rate.
+
+![How much can be spent](images/tw-rate.png)
+
+**How much private equity** - Real wealth, forced secondary sales and spending volatility against the private equity target.
+
+![How much private equity](images/tw-pe-target.png)
+
+**A crash, through the spending rule** - Median real spending after a 33% market fall under three rules.
+
+![A crash, through the spending rule](images/tw-crash.png)
+
+**A decade of 1970s inflation** - Real wealth and spending when inflation is held at 10% for six years.
+
+![A decade of 1970s inflation](images/tw-inflation.png)
+
+**Liquidity coverage** - Liquid assets over unfunded commitments plus a year's spending, at 25% and 45% targets.
+
+![Liquidity coverage](images/tw-liquidity.png)
+
+**Where the money went** - Change in real wealth by source over 30 years; the parts add up exactly.
+
+![Where the money went](images/tw-sources.png)
+
+**The allocation over time** - Reported private equity share under pacing, and reported against true shares around a crash.
+
+![The allocation over time](images/tw-allocation.png)
+
+**How many scenarios** - Spread of the median real wealth across seeds against the number of scenarios.
+
+![How many scenarios](images/tw-convergence.png)
+

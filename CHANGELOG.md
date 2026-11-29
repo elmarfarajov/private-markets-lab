@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-11-29
+
+Day 10: the endowment digital twin. The lab is complete.
+
+### Added
+
+- **`pmlab.twin`**: `simulate` (a 30-year quarterly endowment with liquid equity, bonds and a
+  hedge-fund sleeve, a paced private equity programme built from the Day 3 fund model, AR(1)
+  inflation, four spending rules, a liquidity floor with forced secondary sales, and crash and
+  inflation shocks), `summary` (real measures), `sources` (an exact split of the change in real
+  wealth), and `manifest` / `check` / `to_markdown` (reproducible reports with a SHA-256 digest).
+- **`pmlab.dashboard`** and `pmlab dashboard`: one generated page over every engine.
+- **`pmlab twin`**: writes a report and manifest; `--check` re-runs and verifies one. CI verifies
+  the committed base report on Linux.
+- Ten charts, the Day 10 note, ADR 0021, the base report in `docs/reports/base`.
+- Four validation checks (55 in all) and 7 tests.
+
 ## [0.9.0] - 2026-11-27
 
 Day 9: hedge funds and liquid alternatives.
